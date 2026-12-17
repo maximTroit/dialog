@@ -80,7 +80,7 @@ const config =
 					clockRate  : 90000,
 					parameters :
 					{
-						'x-google-start-bitrate' : 1000
+						'x-google-start-bitrate' : 5000
 					}
 				},
 				{
@@ -90,7 +90,7 @@ const config =
 					parameters :
 					{
 						'profile-id'             : 2,
-						'x-google-start-bitrate' : 1000
+						'x-google-start-bitrate' : 5000
 					}
 				},
 				{
@@ -102,7 +102,7 @@ const config =
 						'packetization-mode'      : 1,
 						'profile-level-id'        : '4d0032',
 						'level-asymmetry-allowed' : 1,
-						'x-google-start-bitrate'  : 1000
+						'x-google-start-bitrate'  : 5000
 					}
 				},
 				{
@@ -114,7 +114,7 @@ const config =
 						'packetization-mode'      : 1,
 						'profile-level-id'        : '42e01f',
 						'level-asymmetry-allowed' : 1,
-						'x-google-start-bitrate'  : 1000
+						'x-google-start-bitrate'  : 5000
 					}
 				}
 			]
@@ -134,11 +134,13 @@ const config =
 					announcedIp : process.env.MEDIASOUP_ANNOUNCED_IP
 				}
 			],
-			initialAvailableOutgoingBitrate : 1000000,
-			minimumAvailableOutgoingBitrate : 600000,
+			initialAvailableOutgoingBitrate : 12000000,
+			minimumAvailableOutgoingBitrate : 1500000,
 			maxSctpMessageSize              : 262144,
 			// Additional options that are not part of WebRtcTransportOptions.
-			maxIncomingBitrate              : 1500000
+			// Permite compartir pantalla a resolución nativa sin pixelado;
+			// el control de congestión (BWE) sigue adaptando si la red no da.
+			maxIncomingBitrate              : 25000000
 		}
 	},
 	authKey: process.env.AUTH_KEY || `${__dirname}/certs/perms.pub.pem`
